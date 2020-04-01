@@ -60,19 +60,35 @@ cp lpt_run_cmorph.MASTER.py lpt_run_cmorph.py
 
 Edit the directories in the following lines:
 
-In *lpt.cron*, for this script directory.
+In **lpt.cron**, for this script directory.
 ```
 LPT_REALTIME_DIR=/path/to/this/realtime/script/directory
 ```
 
-In *download_cfs_rt.sh*, for the directory you want to download the raw realtime data to.
+In **download_cfs_rt.sh**, for the directory you want to download the raw realtime data to.
 ```
 download_parent_dir=/path/to/keep/your/data
 ```
 
-In *download_cmorph_rt.sh*, for the directory you want to download the raw realtime data to.
+In **download_cmorph_rt.sh**, for the directory you want to download the raw realtime data to.
 ```
 workdir=/path/to/keep/your/data
 
+```
+
+In **lpt_crontab_wrapper.sh**, for this script directory and the path to your anaconda3 directory. You can get the anaconda3 directory using `which anaconda` and it's the path with taking out the bin/anaconda at the end.
+```
+WORKDIR=/path/to/this/realtime/script/directory/
+ANACONDA_DIR=/path/to/anaconda3
+```
+
+In **lpt_run_cmorph.py**, for the path to CMORPH data (same as specified in **download_cmorph_rt.sh**).
+```
+dataset['raw_data_parent_dir'] = '/path/to/cmorph/rt/'
+```
+
+In **lpt_run_cfs_fcst.py**, for the path to CFS forecast data (same as specified in **download_cfs_rt.sh**).
+```
+dataset['raw_data_parent_dir'] = '/path/to/model_fcst_grib/cfs'
 ```
 
