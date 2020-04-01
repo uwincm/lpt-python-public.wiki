@@ -23,7 +23,7 @@ The command may first ask you to update Anaconda (optional). Answer yes when pro
 
 ## 2. Obtain the code and configure
 
-The code is on GitHub [here]().
+The code is on GitHub [here](https://github.com/brandonwkerns/lpt-python-public).
 
 ### Download
 Navigate to a directory where you want to run LPT, and get the code using the following:
@@ -32,10 +32,16 @@ git clone https://github.com/brandonwkerns/lpt-python-public.git
 ```
 This should download the code and put it under the directory *lpt-python-public/*.
 
+NOTE: If you want to use a different directory name, you can call the git clone command like this:
+```
+git clone https://github.com/brandonwkerns/lpt-python-public.git custom_directory_name
+```
+
 When/if code updates are needed, doing a `git pull` anywhere under the directory should update all of the relevant files.
 
 ### Copy master realtime directory
 
 The code repository has "MASTER" files which are to be copied and edited. The idea is that the MASTER files may be updated on the GitHub repository. If you directly edit the "MASTER" files, it may cause issues when `git pull` is used.
+
 
 
