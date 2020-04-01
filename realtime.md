@@ -39,7 +39,7 @@ git clone https://github.com/brandonwkerns/lpt-python-public.git custom_director
 
 When/if code updates are needed, doing a `git pull` anywhere under the directory should update all of the relevant files.
 
-### Copy master realtime directory
+### Set up realtime directory
 
 The code repository has "MASTER" files which are to be copied and edited. The idea is that the MASTER files may be updated on the GitHub repository. If you directly edit the "MASTER" files, it may cause issues when `git pull` is used.
 
