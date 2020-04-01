@@ -2,7 +2,7 @@
 
 These instructions are for setting up realtime LPT from scratch on a Linux system with an [Anaconda Python](https://www.anaconda.com/) environment.
 
-## 1. Set up Python environment
+## 1. Set up Python for LPT
 
 ### Download Anaconda
 
@@ -18,5 +18,5 @@ To set up a Python environment with the modules needed to run LPT, you can issue
 ```
 conda create --name lpt numpy pandas matplotlib basemap netCDF4 h5py scipy wrf-python gdal
 ```
-The command may first ask you to update Anaconda (optional). Answer yes when prompted with the list of modules to be installed, and it will install the environment. To activate the environment before running LPT, use `source activate lpt`
+The command may first ask you to update Anaconda (optional). Answer yes when prompted with the list of modules to be installed, and it will install the environment. To activate the environment before running LPT, use `source activate lpt`.
 
