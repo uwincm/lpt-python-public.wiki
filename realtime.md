@@ -48,8 +48,8 @@ The code repository has "MASTER" files which are to be copied and edited. The id
 
 Get into the realtime directory using `cd lpt-public/realtime` (or whatever custom directory you specified). Then, copy the following "MASTER" files:
 ```
-cp download_cfs_rt.MASTER.sh download_cfs_rt.sh
 cp lpt.cron.MASTER lpt.cron
+cp download_cfs_rt.MASTER.sh download_cfs_rt.sh
 cp lpt_run_cfs_fcst.MASTER.py lpt_run_cfs_fcst.py
 cp download_cmorph_rt.MASTER.sh download_cmorph_rt.sh
 cp lpt_crontab_wrapper.MASTER.sh lpt_crontab_wrapper.sh
@@ -58,5 +58,21 @@ cp lpt_run_cmorph.MASTER.py lpt_run_cmorph.py
 
 ### Edit the new files for your system.
 
+Edit the directories in the following lines:
 
+In *lpt.cron*, for this script directory.
+```
+LPT_REALTIME_DIR=/path/to/this/realtime/script/directory
+```
+
+In *download_cfs_rt.sh*, for the directory you want to download the raw realtime data to.
+```
+download_parent_dir=/path/to/keep/your/data
+```
+
+In *download_cmorph_rt.sh*, for the directory you want to download the raw realtime data to.
+```
+workdir=/path/to/keep/your/data
+
+```
 
