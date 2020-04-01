@@ -20,3 +20,9 @@ conda create --name lpt numpy pandas matplotlib basemap netCDF4 h5py scipy wrf-p
 ```
 The command may first ask you to update Anaconda (optional). Answer yes when prompted with the list of modules to be installed, and it will install the environment. To activate the environment before running LPT, use `source activate lpt`.
 
+## 2. Obtain the code and configure
+
+Navigate to a directory where you want to run LPT, and get the code using the following:
+```
+git clone 
+```
