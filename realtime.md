@@ -93,6 +93,12 @@ In **lpt_run_cfs_fcst.py**, for the path to CFS forecast data (same as specified
 dataset['raw_data_parent_dir'] = '/path/to/model_fcst_grib/cfs'
 ```
 
+If you won't want the LPT scripts to make plots (runs faster), they can be turned off in the .py scripts using the line
+```
+# Plotting
+plotting['do_plotting'] = True               # True or False -- Should I make plots?
+```
+
 ## 4. Run the scripts manually.
 
 This step tests whether the directories are set up properly, and also downloads some raw data that can be used to run LPT.
@@ -114,4 +120,19 @@ To get today's latest CFS data, and the past 7 days: `./download_cfs_rt.sh`.
 LPT can be run manually using the script **lpt_crontab_wrapper.sh**. For today's date, run it like `./lpt_crontab_wrapper.sh`, for a specific date, run it like `./lpt_crontab_wrapper.sh YYYYMMDD`.
 
 
+## 5. Set up crontab
 
+To run the scripts automatically, either set the crontab using the **lpt.cron** file `crontab lpt.cron`, or add the line by line entries to your existing crontab commands. The crontab is set to run **download_cfs_rt.sh** at 09:20, **download_cmorph_rt.sh** every 3 hours at :10 past the hour, and LPT calculations **lpt_crontab_wrapper.sh** at 09:30. These times can be modified using the lines below. For example, to test run it, set the time to a few minutes later than the current time, and wait to see whether it runs properly.
+
+```
+#Min H D M DoW  /path/to/scripts/script.sh
+20   9 * * *    $LPT_REALTIME_DIR/download_cfs_rt.sh     >&  $LPT_REALTIME_DIR/logs/download.cfs.rt.crontab.log
+10 */3 * * *    $LPT_REALTIME_DIR/download_cmorph_rt.sh  >&  $LPT_REALTIME_DIR/logs/download.cmorph.rt.crontab.log
+30   9 * * *    export $DISPLAY=:0 ; $LPT_REALTIME_DIR/lpt_crontab_wrapper.sh   >&  $LPT_REALTIME_DIR/logs/run.rt.crontab.log
+```
+
+## 6. Output
+
+Digital data are set to be saved under **./data/** and images under **./images/**. Log files from scripts running on crontab will go under **./logs/**.
+
+The data and images output from LPT can be placed in custom directories by changing the lines with output['img_dir'] and output['data_dir'] in the .py scripts.
