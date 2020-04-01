@@ -46,17 +46,18 @@ When/if code updates are needed, doing a `git pull` anywhere under the directory
 
 The code repository has "MASTER" files which are to be copied and edited. The idea is that the MASTER files may be updated on the GitHub repository. If you directly edit the "MASTER" files, it may cause issues when `git pull` is used.
 
-Get into the realtime directory using `cd lpt-public/realtime` (or whatever custom directory you specified). Then, copy the following "MASTER" files:
+Get into the realtime directory using `cd lpt-public/realtime` (or whatever custom directory you specified). Then, copy the following "MASTER" files. Also, make sure they are executable:
 ```
 cp lpt.cron.MASTER lpt.cron
 cp download_cfs_rt.MASTER.sh download_cfs_rt.sh
-cp lpt_run_cfs_fcst.MASTER.py lpt_run_cfs_fcst.py
 cp download_cmorph_rt.MASTER.sh download_cmorph_rt.sh
 cp lpt_crontab_wrapper.MASTER.sh lpt_crontab_wrapper.sh
 cp lpt_run_cmorph.MASTER.py lpt_run_cmorph.py
+cp lpt_run_cfs_fcst.MASTER.py lpt_run_cfs_fcst.py
+chmod +x download_cfs_rt.sh download_cmorph_rt.sh lpt_crontab_wrapper.sh
 ```
 
-### Edit the new files for your system.
+### Edit the new files for your directories.
 
 Edit the directories in the following lines:
 
@@ -91,4 +92,26 @@ In **lpt_run_cfs_fcst.py**, for the path to CFS forecast data (same as specified
 ```
 dataset['raw_data_parent_dir'] = '/path/to/model_fcst_grib/cfs'
 ```
+
+## 4. Run the scripts manually.
+
+This step tests whether the directories are set up properly, and also downloads some raw data that can be used to run LPT.
+
+
+### Download realtime CMORPH
+
+To get today's latest CMORPH data: `./download_cmorph_rt.sh`.
+To get CMORPH data for a specific date: `./download_cmorph_rt.sh YYYYMMDD` where YYYYMMDD are year, month, date like 20200401. To build up a long enough period to run LPT, get at least 45 days of data.
+
+
+### Download realtime CFS Model
+
+To get today's latest CFS data, and the past 7 days: `./download_cfs_rt.sh`.
+
+
+### Run LPT
+
+LPT can be run manually using the script **lpt_crontab_wrapper.sh**. For today's date, run it like `./lpt_crontab_wrapper.sh`, for a specific date, run it like `./lpt_crontab_wrapper.sh YYYYMMDD`.
+
+
 
