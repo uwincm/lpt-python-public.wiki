@@ -43,5 +43,15 @@ When/if code updates are needed, doing a `git pull` anywhere under the directory
 
 The code repository has "MASTER" files which are to be copied and edited. The idea is that the MASTER files may be updated on the GitHub repository. If you directly edit the "MASTER" files, it may cause issues when `git pull` is used.
 
+Get into the realtime directory using `cd lpt-public/realtime` (or whatever custom directory you specified). Then, copy the following "MASTER" files:
+```
+cp download_cfs_rt.MASTER.sh download_cfs_rt.sh
+cp lpt.cron.MASTER lpt.cron
+cp lpt_run_cfs_fcst.MASTER.py lpt_run_cfs_fcst.py
+cp download_cmorph_rt.MASTER.sh download_cmorph_rt.sh
+cp lpt_crontab_wrapper.MASTER.sh lpt_crontab_wrapper.sh
+cp lpt_run_cmorph.MASTER.py lpt_run_cmorph.py
+```
+
 
 
