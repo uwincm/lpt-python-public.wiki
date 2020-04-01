@@ -21,7 +21,7 @@ conda create --name lpt numpy pandas matplotlib basemap netCDF4 h5py scipy wrf-p
 The command may first ask you to update Anaconda (optional). Answer yes when prompted with the list of modules to be installed, and it will install the environment. To activate the environment before running LPT, use `source activate lpt`.
 
 
-## 2. Obtain the code and configure
+## 2. Obtain the code
 
 The code is on GitHub [here](https://github.com/brandonwkerns/lpt-python-public).
 
@@ -39,7 +39,10 @@ git clone https://github.com/brandonwkerns/lpt-python-public.git custom_director
 
 When/if code updates are needed, doing a `git pull` anywhere under the directory should update all of the relevant files.
 
-### Set up realtime directory
+
+## 3. Set up realtime directory
+
+### Copy "MASTER" files
 
 The code repository has "MASTER" files which are to be copied and edited. The idea is that the MASTER files may be updated on the GitHub repository. If you directly edit the "MASTER" files, it may cause issues when `git pull` is used.
 
@@ -52,6 +55,8 @@ cp download_cmorph_rt.MASTER.sh download_cmorph_rt.sh
 cp lpt_crontab_wrapper.MASTER.sh lpt_crontab_wrapper.sh
 cp lpt_run_cmorph.MASTER.py lpt_run_cmorph.py
 ```
+
+### Edit the new files for your system.
 
 
 
