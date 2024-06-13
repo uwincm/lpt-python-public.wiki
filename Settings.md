@@ -41,6 +41,7 @@ More details about each setting are provided in this wiki.
 | generic_netcdf | NetCDF data. The intended variable must have dimensions (lat, lon) or (time, lat, lon), or similar variables. <br>The specific variable names are set by the dataset dictionary options named like "*_variable_name". NOTE: These options are ignored for the other raw data formats. |
 | cmorph | CMORPH data in binary format. NOTE: For NetCDF format data, you can use generic_netcdf instead. |
 | imerg_hdf5 | IMERG V6 data in HDF5 format. |
+| imerg_v7_hdf5 | IMERG V7 data in HDF5 format. |
 | cfs_forecast | CFS Forecast data in Grib2 format. |
 
 ## Plotting options
